@@ -130,19 +130,19 @@ p { margin: 0; }
 }
 .photo--wide { aspect-ratio: 4 / 3; }
 
-/* ---------- Hero ---------- */
-.hero {
-  min-height: min(560px, 82vh); display: flex; align-items: flex-start;
-  padding: 56px var(--pad) 120px; color: var(--trang);
-  --fade: linear-gradient(to bottom, rgba(26,5,5,.78), rgba(26,5,5,.3) 58%, var(--nen));
-  background-color: var(--do-dam);
-  background-image: var(--fade), linear-gradient(160deg, #5a0605, var(--do));
-  background-position: center; background-size: cover; background-repeat: no-repeat;
-}
+/* ---------- Hero: chữ trên nền đỏ, ảnh nằm riêng bên dưới để chủ thể không bị che ---------- */
+.hero { padding: 48px var(--pad) 32px; color: var(--trang); background: linear-gradient(160deg, #5a0605, var(--do)); }
 .hero .in { max-width: var(--max); margin: 0 auto; width: 100%; display: grid; gap: 14px; }
 .hero .eyebrow { color: var(--nen); }
-.hero .h1 { color: var(--vang); max-width: 16ch; }
+.hero .h1 { color: var(--vang); max-width: 18ch; }
 .hero p { max-width: 34em; }
+.hero-photo {
+  position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 620px;
+  background-color: var(--do-dam); background-size: cover; background-repeat: no-repeat;
+}
+.hero-photo::before { content: ""; position: absolute; inset: 0 0 auto; height: 18%; background: linear-gradient(to bottom, var(--do), transparent); }
+.hero-photo::after { content: ""; position: absolute; inset: auto 0 0; height: 28%; background: linear-gradient(to top, var(--nen), transparent); }
+@media (min-width: 900px) { .hero-photo { aspect-ratio: auto; height: min(70vh, 620px); } }
 
 /* ---------- Thẻ ---------- */
 .card { background: var(--trang); border-radius: 20px; padding: 20px; display: grid; gap: 10px; align-content: start; }
@@ -225,7 +225,6 @@ p { margin: 0; }
 .sec--do .card .small, .sec--do .card { color: var(--do-dam); }
 .sec--do .card .h3, .sec--do .card .acc { color: var(--do); }
 .card--line { border: 1.5px dashed var(--vang-nhat); }
-.hero .h1 { max-width: 18ch; }
 .sec--do .stat b { color: var(--do); }
 .big-stat { color: var(--do-dam); }
 .pet .photo { aspect-ratio: 4 / 5; }
