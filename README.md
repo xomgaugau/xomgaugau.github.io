@@ -30,5 +30,3 @@ Website tĩnh (HTML + CSS), chạy miễn phí trên GitHub Pages. Không cần 
 ## Sửa nội dung thường xuyên
 Mở `js/noi-dung.js` trên GitHub → bấm biểu tượng cây bút → sửa theo hướng dẫn trong file → **Commit changes**.
 
-## Việc còn cần điền
-- Link Facebook và TikTok của Xóm: tìm `href="#"` trong 5 file `.html` (footer và nút "Facebook Xóm" ở phần đầu các trang) và thay bằng link thật.
