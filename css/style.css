@@ -130,26 +130,19 @@ p { margin: 0; }
 }
 .photo--wide { aspect-ratio: 4 / 3; }
 
-/* ---------- Hero ----------
-   Điện thoại: chữ trên dải đỏ, ảnh tràn viền ngay bên dưới.
-   Máy tính: chữ bên trái, ảnh bo góc bên phải – không phóng to, chủ thể không bị che. */
-.hero { padding: 44px var(--pad) 0; color: var(--trang); background: linear-gradient(160deg, #5a0605, var(--do)); }
-.hero .in { max-width: 1080px; margin: 0 auto; display: grid; gap: 28px; }
-.hero-text { display: grid; gap: 14px; align-content: center; }
+/* ---------- Hero ---------- */
+.hero {
+  min-height: min(560px, 82vh); display: flex; align-items: flex-start;
+  padding: 56px var(--pad) 120px; color: var(--trang);
+  --fade: linear-gradient(to bottom, rgba(26,5,5,.78), rgba(26,5,5,.3) 58%, var(--nen));
+  background-color: var(--do-dam);
+  background-image: var(--fade), linear-gradient(160deg, #5a0605, var(--do));
+  background-position: center; background-size: cover; background-repeat: no-repeat;
+}
+.hero .in { max-width: var(--max); margin: 0 auto; width: 100%; display: grid; gap: 14px; }
 .hero .eyebrow { color: var(--nen); }
-.hero .h1 { color: var(--vang); max-width: 18ch; }
+.hero .h1 { color: var(--vang); max-width: 16ch; }
 .hero p { max-width: 34em; }
-.hero-photo {
-  position: relative; aspect-ratio: 4 / 3; margin-inline: calc(-1 * var(--pad));
-  background-color: var(--do-dam); background-size: cover; background-repeat: no-repeat;
-}
-.hero-photo::after { content: ""; position: absolute; inset: auto 0 0; height: 26%; background: linear-gradient(to top, var(--nen), transparent); }
-@media (min-width: 900px) {
-  .hero { padding: 56px var(--pad); }
-  .hero .in { grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; }
-  .hero-photo { margin: 0; border-radius: 28px; box-shadow: 0 24px 50px rgba(30, 0, 0, .35); }
-  .hero-photo::after { display: none; }
-}
 
 /* ---------- Thẻ ---------- */
 .card { background: var(--trang); border-radius: 20px; padding: 20px; display: grid; gap: 10px; align-content: start; }
