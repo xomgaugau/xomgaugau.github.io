@@ -1,0 +1,7 @@
+DFVN Darumadrop One (DFVN-DarumadropOne.woff2)
+- Font gốc: Darumadrop One – Copyright 2020 The Darumadrop Project Authors
+  (https://github.com/ManiackersDesign/darumadrop), thiết kế bởi Maniackers Design.
+- Bản Việt hoá: Dafont.vn.
+- Giấy phép: SIL Open Font License, Version 1.1 – https://openfontlicense.org
+- File trong website đã được rút gọn (chỉ giữ chữ Latin + tiếng Việt) và chuyển sang định dạng WOFF2
+  để tải nhanh hơn; vẫn giữ nguyên giấy phép OFL 1.1.
