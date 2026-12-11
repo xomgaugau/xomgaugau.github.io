@@ -150,6 +150,26 @@ p { margin: 0; }
     --fade: linear-gradient(to bottom, #3a0605 0%, #3a0605 22%, rgba(26,5,5,.55) 38%, rgba(26,5,5,.12) 62%, var(--nen));
   }
 }
+/* Trang chủ, Nhận nuôi, Liên hệ: ảnh lùi xuống (điện thoại) / sang trái (máy tính).
+   Mỗi trang chỉnh vị trí bằng biến trong thẻ <section>: --m-h, --m-size, --m-pos, --d-a, --d-b */
+@media (max-width: 899px) {
+  .hero--lui {
+    min-height: var(--m-h, 640px); background-size: cover, var(--m-size, auto 78%), cover;
+    background-position: center, var(--m-pos, 50%) bottom, center;
+    --fade: linear-gradient(to bottom, #3a0605 0%, #3a0605 var(--m-solid, 22%), rgba(26,5,5,.55) calc(var(--m-solid, 22%) + 14%), rgba(26,5,5,.12) 62%, var(--nen));
+  }
+}
+@media (min-width: 900px) {
+  .hero--lui {
+    min-height: min(620px, 82vh); background-color: #3a0605;
+    background-size: cover, cover, cover, var(--d-size, auto 100%), cover; background-position: center, center, center, var(--d-pos, left center), center;
+    --fade: linear-gradient(to bottom, transparent 58%, var(--nen) 100%),
+            linear-gradient(to right, transparent var(--d-a, 640px), #3a0605 var(--d-b, 900px)),
+            linear-gradient(to bottom, rgba(26,5,5,.3), transparent 50%);
+  }
+  .hero--lui .in { max-width: 1080px; justify-items: end; }
+  .hero--lui .in > * { width: min(460px, 100%); }
+}
 /* Tình nguyện: cùng cách với Về Xóm */
 @media (max-width: 899px) {
   .hero--tn {
@@ -268,3 +288,8 @@ p { margin: 0; }
 .pet .photo { aspect-ratio: 4 / 5; }
 .ba .photo { aspect-ratio: 3 / 4; }
 .social img { width: 30px; height: 30px; }
+/* Trang chủ: 3 thẻ "Ba cách để giúp các bé" nằm cùng một hàng trên máy tính */
+.sec--wide > .in { max-width: 1080px; }
+@media (min-width: 900px) { .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.grid-3 .card { display: flex; flex-direction: column; }
+.grid-3 .card .btns { margin-top: auto; padding-top: 4px; }
