@@ -130,77 +130,45 @@ p { margin: 0; }
 }
 .photo--wide { aspect-ratio: 4 / 3; }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero (dùng chung cho cả 5 trang) ----------
+   Ảnh là một lớp riêng (.hero-img), mép ảnh được làm mờ bằng mask nên không lộ đường cắt.
+   Điện thoại: chữ ở trên, ảnh bên dưới.  Máy tính: ảnh bên trái, chữ bên phải.
+   Mỗi trang chỉ chỉnh điểm lấy nét của ảnh bằng biến --pos trong thẻ <section>. */
 .hero {
-  min-height: min(560px, 82vh); display: flex; align-items: flex-start;
-  padding: 56px var(--pad) 120px; color: var(--trang);
-  --fade: linear-gradient(to bottom, rgba(26,5,5,.78), rgba(26,5,5,.3) 58%, var(--nen));
-  background-color: var(--do-dam);
-  background-image: var(--fade), linear-gradient(160deg, #5a0605, var(--do));
-  background-position: center; background-size: cover; background-repeat: no-repeat;
+  position: relative; overflow: hidden; isolation: isolate;
+  background: #3a0605; color: var(--trang);
+  display: flex; flex-direction: column; padding: 48px var(--pad) 0;
 }
-.hero .in { max-width: var(--max); margin: 0 auto; width: 100%; display: grid; gap: 14px; }
+.hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 34%; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255, 243, 217, 0), var(--nen) 92%);
+}
+.hero .in { position: relative; z-index: 2; max-width: var(--max); margin: 0 auto; width: 100%; display: grid; gap: 14px; }
 .hero .eyebrow { color: var(--nen); }
 .hero .h1 { color: var(--vang); max-width: 16ch; }
 .hero p { max-width: 34em; }
-/* Về Xóm: ảnh lùi xuống dưới để nút không che chị và bé */
-@media (max-width: 899px) {
-  .hero--vexom {
-    min-height: 640px; background-size: cover, auto 78%, cover; background-position: center, 18% bottom, center;
-    --fade: linear-gradient(to bottom, #3a0605 0%, #3a0605 22%, rgba(26,5,5,.55) 38%, rgba(26,5,5,.12) 62%, var(--nen));
-  }
-}
-/* Trang chủ, Nhận nuôi, Liên hệ: ảnh lùi xuống (điện thoại) / sang trái (máy tính).
-   Mỗi trang chỉnh vị trí bằng biến trong thẻ <section>: --m-h, --m-size, --m-pos, --d-a, --d-b */
-@media (max-width: 899px) {
-  .hero--lui {
-    min-height: var(--m-h, 640px); background-size: cover, var(--m-size, auto 78%), cover;
-    background-position: center, var(--m-pos, 50%) bottom, center;
-    --fade: linear-gradient(to bottom, #3a0605 0%, #3a0605 var(--m-solid, 22%), rgba(26,5,5,.55) calc(var(--m-solid, 22%) + 14%), rgba(26,5,5,.12) 62%, var(--nen));
-  }
+.hero-img {
+  order: 2; position: relative; margin: 4px calc(-1 * var(--pad)) 0; aspect-ratio: 4 / 5; max-height: 560px;
+  background-size: cover; background-repeat: no-repeat; background-position: var(--pos, center);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 24%);
 }
 @media (min-width: 900px) {
-  .hero--lui {
-    min-height: min(620px, 82vh); background-color: #3a0605;
-    background-size: cover, cover, cover, var(--d-size, auto 100%), cover; background-position: center, center, center, var(--d-pos, left center), center;
-    --fade: linear-gradient(to bottom, transparent 58%, var(--nen) 100%),
-            linear-gradient(to right, transparent var(--d-a, 640px), #3a0605 var(--d-b, 900px)),
-            linear-gradient(to bottom, rgba(26,5,5,.3), transparent 50%);
-  }
-  .hero--lui .in { max-width: 1080px; justify-items: end; }
-  .hero--lui .in > * { width: min(460px, 100%); }
-}
-/* Tình nguyện: cùng cách với Về Xóm */
-@media (max-width: 899px) {
-  .hero--tn {
-    min-height: 640px; background-size: cover, auto 78%, cover; background-position: center, 44% bottom, center;
-    --fade: linear-gradient(to bottom, #3a0605 0%, #3a0605 22%, rgba(26,5,5,.55) 38%, rgba(26,5,5,.12) 62%, var(--nen));
+  .hero { min-height: 660px; padding: 72px var(--pad) 170px; justify-content: center; }
+  .hero::after { height: 30%; }
+  .hero { padding-inline: clamp(32px, 5vw, 120px); }
+  .hero .in { max-width: 1560px; justify-items: end; gap: 18px; }
+  .hero .in > * { width: min(600px, 44vw); max-width: none; }
+  .hero .eyebrow { font-size: 16px; }
+  .hero .h1 { font-size: clamp(44px, 3.6vw, 64px); max-width: none; }
+  .hero p { font-size: 19px; }
+  .hero .btn { font-size: 19px; min-height: 54px; padding: 12px 30px; }
+  .hero-img {
+    position: absolute; inset: 0 auto 0 0; width: 62%; margin: 0; aspect-ratio: auto; max-height: none;
+    -webkit-mask-image: linear-gradient(to right, #000 50%, transparent 100%);
+            mask-image: linear-gradient(to right, #000 50%, transparent 100%);
   }
 }
-@media (min-width: 900px) {
-  .hero--tn {
-    min-height: min(620px, 82vh); background-color: #3a0605;
-    background-size: cover, cover, cover, auto 100%, cover; background-position: center, center, center, left center, center;
-    --fade: linear-gradient(to bottom, transparent 58%, var(--nen) 100%),
-            linear-gradient(to right, transparent 640px, #3a0605 900px),
-            linear-gradient(to bottom, rgba(26,5,5,.3), transparent 50%);
-  }
-  .hero--tn .in { max-width: 1080px; justify-items: end; }
-  .hero--tn .in > * { width: min(460px, 100%); }
-}
-/* Về Xóm trên máy tính: chị và bé bên trái, chữ + nút chuyển sang bên phải */
-@media (min-width: 900px) {
-  .hero--vexom {
-    min-height: min(620px, 82vh);
-    background-size: cover; background-position: center, center, center, 25% 35%, center;
-    --fade: linear-gradient(to bottom, transparent 58%, var(--nen) 100%),
-            linear-gradient(to right, transparent 45%, rgba(26,5,5,.72) 62%),
-            linear-gradient(to bottom, rgba(26,5,5,.3), transparent 50%);
-  }
-  .hero--vexom .in { max-width: 1080px; justify-items: end; }
-  .hero--vexom .in > * { width: min(460px, 100%); }
-}
-
 
 /* ---------- Thẻ ---------- */
 .card { background: var(--trang); border-radius: 20px; padding: 20px; display: grid; gap: 10px; align-content: start; }
