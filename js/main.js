@@ -4,6 +4,19 @@
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const css = v => String(v ?? "").replace(/["\\()\s]/g, m => encodeURIComponent(m));
 
+  /* Chuyển trang trong web không lưu vào lịch sử trình duyệt:
+     bấm "Quay lại" sẽ thoát khỏi web ngay, thay vì đi lùi qua từng trang đã xem. */
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[href]");
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target && a.target !== "_self") return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname)) return;
+    if (url.pathname === location.pathname && url.hash) return;
+    e.preventDefault();
+    location.replace(url.href);
+  });
+
   /* Menu điện thoại */
   const header = $(".site-header");
   const btn = $(".menu-btn");
