@@ -30,4 +30,3 @@ Website tĩnh (HTML + CSS), chạy miễn phí trên GitHub Pages. Không cần 
 ## Sửa nội dung thường xuyên
 Mở `js/noi-dung.js` trên GitHub → bấm biểu tượng cây bút → sửa theo hướng dẫn trong file → **Commit changes**.
 
-
